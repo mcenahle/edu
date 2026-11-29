@@ -1,0 +1,36 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+import { Icon } from "astro-icon/components";
+
+const title = "英语六级模考-2026年12月5日";
+---
+
+<Layout title={title}>
+  <div class="mywords">
+    <h2>{title}</h2>
+
+    <p>考试日期：2026-12-05 15:00-17:25。</p>
+
+    <p>本次考试为粉笔英语四六级组织的英语试卷模考。考试地点：家。</p>
+
+    <p>虽然为在家自行进行、自我监考的考试，但依旧要遵守考场纪律。</p>
+
+    <p>
+      考场规则如下，另外要关注
+      <a href="/laws/measures-for-handling-violations-in-national-educational-examinations/">
+        <u>《国家教育考试违规处理办法》（教育部令第33号）</u>
+      </a>
+      ：
+    </p>
+
+    <ol>
+      <li>提前打印试卷，准备答题纸和文具。</li>
+      <li>非考试所需的电子设备全部断网。</li>
+      <li>如必须在线考试，仅保留考试所需页面。</li>
+      <li>禁止使用翻译软件、搜索引擎及任何AI工具。</li>
+      <li>严格遵守考试时间，不暂停、不延时。</li>
+      <li>考试结束后才能查询答案、分析错题。</li>
+    </ol>
+  </div>
+</Layout>
