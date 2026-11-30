@@ -1,0 +1,161 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { Icon } from "astro-icon/components";
+const { frontmatter } = Astro.props;
+
+import DOI from "../assets/DOI.svg";
+import OpenAIRE from "../assets/OpenAIRE.svg";
+---
+
+<meta charset="utf-8" />
+<Layout title={frontmatter.title}>
+  <div class="mywords">
+    <h2>{frontmatter.title}</h2>
+
+    <div class="alert alert-warning" role="alert">
+      <b>
+        <Icon name="mdi:papers-outline" /> 本人清楚论文发表进入 Zenodo、进入{" "}
+        <a
+          href="https://scholar.google.com/citations?user=fI1uYkUAAAAJ&hl=zh-CN"
+          target="_blank"
+        >
+          <u>scholar.google.com</u> <Icon name="mdi:open-in-new" />
+        </a>
+        、没有获得包括得到学术界认可在内的其它额外好处。详见{" "}
+        <a href="/research/">
+          <u>“个人迷你小论文”主页</u>
+        </a>
+        。
+      </b>
+    </div>
+
+    <p>
+      <i>{frontmatter.english_title}</i>
+    </p>
+
+    <p>
+      <Icon name="mdi:account" /> {frontmatter.author} ·{" "}
+      <Icon name="mdi:calendar" /> {frontmatter.date} · <DOI /> DOI:{" "}
+      <a href={frontmatter.doi_link} target="_blank">
+        <u>{frontmatter.doi}</u> <Icon name="mdi:open-in-new" />
+      </a>{" "}
+      |{" "}
+      <a href={frontmatter.openaire_link} target="_blank" class="text-nowrap">
+        <OpenAIRE /> <u>OpenAIRE</u> <Icon name="mdi:open-in-new" />
+      </a>
+    </p>
+
+    <div class="row g-4">
+      <div class="col-12 col-lg-8">
+        <section class="mb-4">
+          <h4>摘要</h4>
+
+          <p style="text-indent: 2em;">{frontmatter.summary}</p>
+        </section>
+
+        <section>
+          <h4>全文</h4>
+          <iframe class="pdfjs" src={frontmatter.pdfjs_iframe}></iframe>
+        </section>
+      </div>
+
+      <aside class="col-12 col-lg-4">
+        <h4>引用</h4>
+
+        <ul class="nav nav-tabs" role="tablist">
+          <li class="nav-item">
+            <a class="nav-link active" data-bs-toggle="tab" href="#APA">
+              APA
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" data-bs-toggle="tab" href="#Harvard">
+              Harvard
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" data-bs-toggle="tab" href="#MLA">
+              MLA
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" data-bs-toggle="tab" href="#Vancouver">
+              Vancouver
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" data-bs-toggle="tab" href="#Chicago">
+              Chicago
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" data-bs-toggle="tab" href="#IEEE">
+              IEEE
+            </a>
+          </li>
+        </ul>
+
+        <!-- Tab panes -->
+        <div class="tab-content">
+          <div id="APA" class="container tab-pane active">
+            <p>{frontmatter.apa}</p>
+          </div>
+          <div id="Harvard" class="container tab-pane">
+            <p>{frontmatter.harvard}</p>
+          </div>
+          <div id="MLA" class="container tab-pane">
+            <p>{frontmatter.mla}</p>
+          </div>
+          <div id="Vancouver" class="container tab-pane">
+            <p>{frontmatter.vancouver}</p>
+          </div>
+          <div id="Chicago" class="container tab-pane">
+            <p>{frontmatter.chicago}</p>
+          </div>
+          <div id="IEEE" class="container tab-pane">
+            <p>{frontmatter.ieee}</p>
+          </div>
+          <div class="d-grid">
+            <button type="button" class="btn btn-primary" id="copyAPA">
+              复制当前选择的引用格式
+            </button>
+          </div>
+        </div>
+
+        <h4>版权</h4>
+
+        <p>{frontmatter.copyright}</p>
+      </aside>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .tab-content {
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    user-select: all;
+  }
+
+  .nav-link.active {
+    font-weight: bold;
+  }
+</style>
+
+<script>
+  const button = document.getElementById("copyAPA");
+
+  button?.addEventListener("click", async () => {
+    try {
+      let copyText = document.querySelector(".tab-pane.active p");
+      await navigator.clipboard.writeText(copyText.textContent);
+      button.innerText = "已复制";
+
+      setTimeout(() => {
+        button.innerHTML = "复制当前选择的引用格式";
+      }, 2000);
+    } catch (error) {
+      console.error(error);
+    }
+  });
+</script>

@@ -6,6 +6,14 @@ import { Icon } from "astro-icon/components";
 const title = "个人迷你小论文";
 
 import DOI from "../../assets/DOI.svg";
+
+const allResearchs = Object.values(
+  import.meta.glob("./*.md", { eager: true }),
+).sort(
+  (a: any, b: any) =>
+    new Date(b.frontmatter.date).getTime() -
+    new Date(a.frontmatter.date).getTime(),
+);
 ---
 
 <Layout title={title}>
@@ -14,11 +22,14 @@ import DOI from "../../assets/DOI.svg";
 
     <div class="alert alert-warning" role="alert">
       <b>
-        <Icon name="mdi:papers-outline" /> 本人清楚论文发表进入 Zenodo、进入 <a
+        <Icon name="mdi:papers-outline" /> 本人清楚论文发表进入 Zenodo、进入{" "}
+        <a
           href="https://scholar.google.com/citations?user=fI1uYkUAAAAJ&hl=zh-CN"
           target="_blank"
-          ><u>scholar.google.com</u> <Icon name="mdi:open-in-new" /></a
-        >、没有获得以下额外好处：
+        >
+          <u>scholar.google.com</u> <Icon name="mdi:open-in-new" />
+        </a>
+        、没有获得以下额外好处：
       </b>
       <hr />
       <ol>
@@ -33,25 +44,24 @@ import DOI from "../../assets/DOI.svg";
     </div>
 
     <div class="list-group">
-      <a
-        href="leisure-activities-and-academic-performance-among-college-students/"
-        class="list-group-item list-group-item-action"
-        aria-current="true"
-      >
-        <div class="d-flex w-100 justify-content-between">
-          <h5 class="mb-1">
-            Leisure Activities and Academic Performance among College Students:
-            A Brief Literature Review
-          </h5>
-          <small>Chenhao Ge · 2026-10-02</small>
-        </div>
-        <p class="mb-1">
-          <DOI /> DOI: 10.5281/zenodo.22996542
-        </p>
-        <small
-          >【摘要】当代大学生会参与各种各样的休闲活动，这些活动可能与学业表现之间存在一定关系。本文旨在综述大学生休闲活动与学业成绩之间的关系。通过检索相关的数据库，关键词包括大学生、休闲/体育活动、学业成绩/GPA等，并纳入了2020–2026年的相关文献。通过研究发现，体育活动与较好的学业表现之间存在一定关联，但研究结果并非完全一致；身体活动还与压力、恢复体验和幸福感有关；与此同时，休闲活动和学业表现之间的关系还可能受到时间分配、活动类型等因素的影响。因此，不能把休闲活动与学业成绩之间的关系概括为存在统一的正相关或者负相关。活动类型、测量方法、参与程度和研究情境等因素均需考虑。</small
+      {allResearchs.map((research: any) => (
+        <a
+          href="leisure-activities-and-academic-performance-among-college-students/"
+          class="list-group-item list-group-item-action"
+          aria-current="true"
         >
-      </a>
+          <div class="d-flex w-100 justify-content-between">
+            <h5 class="mb-1">{research.frontmatter.title}</h5>
+            <small>
+              {research.frontmatter.author} · {research.frontmatter.date}
+            </small>
+          </div>
+          <p class="mb-1">
+            <DOI /> DOI: {research.frontmatter.doi}
+          </p>
+          <small>【摘要】{research.frontmatter.summary}</small>
+        </a>
+      ))}
     </div>
   </div>
 </Layout>
