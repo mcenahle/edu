@@ -166,6 +166,17 @@ blockquote > cite {
   transform: translateX(4px);
 }
 
+.nav-web {
+  background: linear-gradient(
+    to bottom,
+    rgb(0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.45) 50%,
+    rgba(0, 0, 0, 0.17) 75%,
+    transparent
+  );
+  min-height: 70px;
+}
+
 a,
 .btn,
 .nav-link {
