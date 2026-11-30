@@ -62,8 +62,23 @@ import { Icon } from "astro-icon/components";
           <p class="mb-0">
             一把锁的标志（
             <Icon name="mdi:lock" />
-            ），或者 <code>https://</code> 前缀，意味着你已经安全的连接到了
-            mcenahle 的网站。
+            ），或者 <code>https://</code> 前缀，意味着你已通过加密连接访问
+            mcenahle 的网站。<code>mcenahle.edu.pl</code> 已启用{" "}
+            <a
+              href="https://developer.mozilla.org/zh-CN/docs/Glossary/HSTS"
+              target="_blank"
+            >
+              <u>HTTP 严格传输安全（HSTS）</u>&nbsp;
+              <Icon name="mdi:open-in-new" />
+            </a>
+            ，并已提交浏览器 HSTS 预加载列表收录申请，目前正在等待收录。
+            <a
+              href="https://hstspreload.org/api/v2/status?domain=mcenahle.edu.pl"
+              target="_blank"
+            >
+              <u>查询 mcenahle.edu.pl 的收录状态</u>&nbsp;
+              <Icon name="mdi:open-in-new" />
+            </a>
           </p>
         </div>
       </div>
