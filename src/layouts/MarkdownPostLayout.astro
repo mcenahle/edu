@@ -1,5 +1,8 @@
 ---
 import Layout from "../layouts/Layout.astro";
+
+import Comments from "../layouts/Comments.astro";
+
 import { Icon } from "astro-icon/components";
 const { frontmatter } = Astro.props;
 ---
@@ -9,8 +12,12 @@ const { frontmatter } = Astro.props;
   <div class="mywords">
     <nav aria-label="breadcrumb">
       <ol class="breadcrumb">
-        <li class="breadcrumb-item"><a href="/">首页</a></li>
-        <li class="breadcrumb-item"><a href="/posts/">相关文章</a></li>
+        <li class="breadcrumb-item">
+          <a href="/">首页</a>
+        </li>
+        <li class="breadcrumb-item">
+          <a href="/posts/">相关文章</a>
+        </li>
         <li class="breadcrumb-item active" aria-current="page">
           {frontmatter.title}
         </li>
@@ -23,12 +30,14 @@ const { frontmatter } = Astro.props;
 
     <div class="post-meta">
       <span>
-        <Icon name="mdi:account-edit" />&nbsp;
+        <Icon name="mdi:account-edit" />
+        &nbsp;
         {frontmatter.author}
       </span>
 
       <span>
-        <Icon name="mdi:calendar" />&nbsp;
+        <Icon name="mdi:calendar" />
+        &nbsp;
         {frontmatter.pubDate}
       </span>
     </div>
@@ -38,8 +47,8 @@ const { frontmatter } = Astro.props;
     </div>
 
     <a href="/posts/" class="btn btn-outline-primary">
-      <Icon name="mdi:arrow-left" /> 返回相关文章</a
-    >
+      <Icon name="mdi:arrow-left" /> 返回相关文章
+    </a>
 
     <button
       id="ask-gpt"
@@ -47,8 +56,10 @@ const { frontmatter } = Astro.props;
       class="btn btn-dark"
       style="margin-left: 6px;"
     >
-      <Icon name="bi:openai" /> 询问 ChatGPT</button
-    >
+      <Icon name="bi:openai" /> 询问 ChatGPT
+    </button>
+
+    <Comments />
   </div>
 
   <script>

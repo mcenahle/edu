@@ -1,0 +1,22 @@
+<div id="waline"></div>
+
+<script type="module">
+  import { init } from "https://unpkg.com/@waline/client@v3/dist/waline.js";
+
+  init({
+    el: "#waline",
+    serverURL: "https://waline.blog.mcenahle.page",
+
+    login: "disable",
+    noRss: "true",
+
+    meta: ["nick", "mail", "link"],
+    requiredMeta: ["nick", "mail"],
+  });
+</script>
+
+<style>
+  #waline {
+    margin-top: 20px;
+  }
+</style>
