@@ -3,6 +3,11 @@
 <script type="module">
   import { init } from "https://unpkg.com/@waline/client@v3/dist/waline.js";
 
+const locale = {
+   login: '管理员登录',
+   sofa: '友好的互联网环境，由你我共建。本站已开启评论审核功能。'
+};
+
   init({
     el: "#waline",
     serverURL: "https://waline.blog.mcenahle.page",
@@ -11,6 +16,7 @@
 
     meta: ["nick", "mail", "link"],
     requiredMeta: ["nick", "mail"],
+    locale,
   });
 </script>
 
