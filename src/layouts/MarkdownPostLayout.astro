@@ -1,8 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
 
-import Comments from "../layouts/Comments.astro";
-
 import { Icon } from "astro-icon/components";
 const { frontmatter } = Astro.props;
 ---
@@ -58,8 +56,6 @@ const { frontmatter } = Astro.props;
     >
       <Icon name="bi:openai" /> 询问 ChatGPT
     </button>
-
-    <Comments />
   </div>
 
   <script>
